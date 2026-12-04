@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saksham Agrawal</title>
+<meta name="description" content="Saksham Agrawal - MBA '27 at Columbia Business School. Seven years operating across Goldman Sachs, Xto10X and Jio Financial Services. Fintech, retail and M&A.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #990000;
+    --ink: #1c1b1a;
+    --muted: #6b6560;
+    --line: #e4ded6;
+    --bg: #faf8f5;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", "Calibri", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--red); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 28px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .mark { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 20px; color: var(--ink); }
+  .mark span { color: var(--red); }
+  nav ul { list-style: none; display: flex; gap: 26px; font-size: 14px; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--red); text-decoration: none; }
+
+  header { padding: 96px 0 72px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); font-weight: 600; margin-bottom: 20px; }
+  h1 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(44px, 7vw, 76px); line-height: 1.02; letter-spacing: -0.02em; }
+  .lede { font-size: 21px; color: #3d3935; max-width: 640px; margin-top: 28px; line-height: 1.5; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .cta { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 4px; font-size: 15px; font-weight: 500; border: 1px solid var(--red); }
+  .btn.solid { background: var(--red); color: #fff; }
+  .btn.ghost { color: var(--red); }
+  .btn:hover { text-decoration: none; opacity: 0.88; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { padding: 28px 20px 26px 0; }
+  .stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
+  .stat b { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: 40px; color: var(--red); line-height: 1; }
+  .stat small { display: block; margin-top: 10px; font-size: 14px; color: var(--muted); line-height: 1.4; }
+
+  section { padding: 84px 0 0; }
+  h2 { font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: 34px; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 40px; }
+
+  .role { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 32px 0; border-top: 1px solid var(--line); }
+  .role:last-child { border-bottom: 1px solid var(--line); }
+  .role .when { font-size: 14px; color: var(--muted); }
+  .role .org { font-weight: 600; font-size: 18px; color: var(--ink); display: block; margin-bottom: 2px; }
+  .role h3 { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+  .role p { color: #3d3935; margin-bottom: 12px; }
+  .role ul { list-style: none; }
+  .role li { position: relative; padding-left: 18px; margin-bottom: 8px; color: #3d3935; }
+  .role li::before { content: ""; position: absolute; left: 0; top: 11px; width: 7px; height: 2px; background: var(--red); }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--red); padding: 26px 26px 24px; border-radius: 2px; }
+  .card .tag { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .card h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 22px; margin: 8px 0 10px; }
+  .card p { color: #3d3935; font-size: 16px; }
+
+  .focus { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .pill { border: 1px solid var(--line); background: var(--card); padding: 8px 16px; border-radius: 999px; font-size: 15px; }
+
+  .edu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 32px; }
+  .edu div { padding: 22px 0; border-top: 2px solid var(--ink); }
+  .edu b { display: block; font-size: 18px; }
+  .edu span { color: var(--muted); font-size: 15px; }
+
+  footer { margin-top: 100px; padding: 56px 0 64px; border-top: 1px solid var(--line); }
+  footer h2 { margin-bottom: 14px; }
+  footer p { color: #3d3935; max-width: 560px; }
+  .links { margin-top: 24px; display: flex; gap: 22px; flex-wrap: wrap; font-weight: 500; }
+  .fine { margin-top: 48px; font-size: 13px; color: var(--muted); }
+
+  @media (max-width: 720px) {
+    nav ul { display: none; }
+    header { padding: 64px 0 52px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { padding-left: 0; border-left: none; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .role { grid-template-columns: 1fr; gap: 8px; }
+    .cards, .edu { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#">Saksham Agrawal<span>.</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#now">Now</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">MBA '27 - Columbia Business School</p>
+    <h1>Seven years building.<br>Now the other seat.</h1>
+    <p class="lede">I've spent my career on the operating side - quant risk at <strong>Goldman Sachs</strong>, scaling 12+ startups at <strong>Xto10X</strong>, and running payments strategy at <strong>Jio Financial Services</strong>. The questions I care about sit across fintech, retail and M&amp;A - what scales, what breaks, and what it's worth.</p>
+    <div class="cta">
+      <a class="btn solid" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="#work">See the work</a>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>7 yrs</b><small>Operating across banking, startups and consumer fintech</small></div>
+    <div class="stat"><b>12+</b><small>Retail and ecommerce startups scaled across India and the Middle East</small></div>
+    <div class="stat"><b>8X</b><small>Jio Payments growth in one year on the GTM I built</small></div>
+    <div class="stat"><b>1 → 5</b><small>Products in a year - from a single platform to a connected suite</small></div>
+  </div>
+
+  <section id="work">
+    <h2>Work</h2>
+    <p class="sub">Three seats, each closer to the P&amp;L than the last.</p>
+
+    <div class="role">
+      <div class="when"><span class="org">Jio Financial Services</span>~1 year<br>Mumbai</div>
+      <div>
+        <h3>Head of Strategy - Payments / UPI</h3>
+        <p>JFS is the consumer fintech arm of Reliance Industries. I owned strategy for its payments business.</p>
+        <ul>
+          <li>Acquired the product behind Jio Payments, then built the product team from zero - one platform became a connected suite of five products in a year.</li>
+          <li>Built the go-to-market strategy for Jio Payments - the business scaled 8X in a year.</li>
+          <li>Set up the sales function. The first-principles version didn't work, so I hired an experienced team from outside - that one did.</li>
+          <li>Ran a firm-wide AI transformation of a legacy organisation, and worked closely with the board committees.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when"><span class="org">Xto10X</span>~2 years<br>India &amp; Middle East</div>
+      <div>
+        <h3>Scaling startups from the inside</h3>
+        <p>Xto10X was founded by Flipkart co-founder Binny Bansal to help founders scale. I worked with 12+ retail and ecommerce companies and invested in four.</p>
+        <ul>
+          <li>SuperK - turned around the Anantapur grocery cluster.</li>
+          <li>OTO Capital - moved a motor financier to at-home lending for online-acquired customers, to compete with banks.</li>
+          <li>Emotorad - repositioned the brand from a rich-fit to a mass-fit product.</li>
+          <li>Built a pricing engine for Cashify, a Tier-2/3 distribution network that took a speaker brand to 10% share in its focus geographies, and a store-viability framework for a clothing brand.</li>
+          <li>100+ customer interviews across four clients - most of the answers were in those conversations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when"><span class="org">Goldman Sachs</span>~4 years<br>Bangalore</div>
+      <div>
+        <h3>Quant, then product strategy</h3>
+        <ul>
+          <li>Quantitative work on firm-wide liquidity risk in the Treasury division. Promoted early.</li>
+          <li>Moved to the Consumer division as the first product strategy hire for Marcus in the Bangalore office.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="now">
+    <h2>Now</h2>
+    <p class="sub">What I'm doing at Columbia, and what I'm building on the side.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="tag">Leadership</span>
+        <h3>President, South Asia Business Association</h3>
+        <p>Running the India Business Conference 2027 - "Architects of India", on 27 March 2027. The goal is the largest India conference on the East Coast, with 600+ attendees.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Building</span>
+        <h3><a href="https://phyoli.in" target="_blank" rel="noopener">Phyoli</a></h3>
+        <p>A tool that writes company investment memos - standalone, with a sensitivity table every time. Built because I wanted one.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Fellowship</span>
+        <h3>Turing AI Fellow</h3>
+        <p>Working where AI meets business decisions - which is also where most of my JFS transformation work sat.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Community</span>
+        <h3>Board, Cocktail &amp; Spirits Club</h3>
+        <p>The other half of business school.</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:64px;">Where I spend my attention</h2>
+    <div class="focus">
+      <span class="pill">Fintech &amp; payments</span>
+      <span class="pill">Retail &amp; consumer</span>
+      <span class="pill">M&amp;A</span>
+      <span class="pill">Growth investing</span>
+      <span class="pill">AI in operations</span>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu">
+      <div><b>Columbia Business School</b><span>MBA, Class of 2027 - New York</span></div>
+      <div><b>IIT Roorkee</b><span>Metallurgical Engineering - Gold Medallist, 2018</span></div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2>Say hello</h2>
+    <p>Happy to talk about fintech, retail, India, or a company you think I should look at.</p>
+    <div class="links">
+      <a href="mailto:ag.saksham1@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/sakshamagrawal9/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://phyoli.in" target="_blank" rel="noopener">Phyoli</a>
+    </div>
+    <p class="fine">Saksham Agrawal - New York / Mumbai</p>
+  </footer>
+</div>
+
+</body>
+</html>
