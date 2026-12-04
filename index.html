@@ -81,6 +81,24 @@
   .card h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 22px; margin: 8px 0 10px; }
   .card p { color: #3d3935; font-size: 16px; }
 
+  .cards.three { grid-template-columns: repeat(3, 1fr); }
+
+  .filters { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+  .filters button { font: inherit; font-size: 14px; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; }
+  .filters button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .item { background: var(--card); border: 1px solid var(--line); border-radius: 2px; padding: 26px; display: flex; flex-direction: column; }
+  .item.hide { display: none; }
+  .item .top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+  .status { font-size: 11px; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
+  .status.live { color: #1d6b3a; border-color: #b9dcc6; background: #f1f8f3; }
+  .item h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 22px; margin: 12px 0 8px; }
+  .item p { color: #3d3935; font-size: 16px; }
+  .item .num { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink); }
+  .item .num b { color: var(--red); font-weight: 600; }
+  .chips { margin-top: auto; padding-top: 16px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .chips span { font-size: 12px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); padding: 3px 9px; border-radius: 3px; }
+
   .focus { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
   .pill { border: 1px solid var(--line); background: var(--card); padding: 8px 16px; border-radius: 999px; font-size: 15px; }
 
@@ -102,7 +120,7 @@
     .stat:nth-child(3) { padding-left: 0; border-left: none; }
     .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
     .role { grid-template-columns: 1fr; gap: 8px; }
-    .cards, .edu { grid-template-columns: 1fr; }
+    .cards, .cards.three, .grid, .edu { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -113,6 +131,7 @@
     <a class="mark" href="#">Saksham Agrawal<span>.</span></a>
     <ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
       <li><a href="#now">Now</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -183,19 +202,68 @@
     </div>
   </section>
 
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <p class="sub">Things I've built, and calls I've made on paper.</p>
+    <div class="filters" role="group" aria-label="Filter portfolio">
+      <button class="on" data-f="all">All</button>
+      <button data-f="built">Built</button>
+      <button data-f="invest">Investing</button>
+    </div>
+    <div class="grid">
+      <article class="item" data-k="built">
+        <div class="top">Built <span class="status live">Live</span></div>
+        <h3><a href="https://phyoli.in" target="_blank" rel="noopener">Phyoli</a></h3>
+        <p>Give it a company, get back an investment memo. Every memo stands on its own and carries a sensitivity table - because a thesis without one is just an opinion.</p>
+        <div class="chips"><span>LLM pipeline</span><span>Investment memos</span><span>phyoli.in</span></div>
+      </article>
+      <article class="item" data-k="built">
+        <div class="top">Built <span class="status">In progress</span></div>
+        <h3>Kestrel</h3>
+        <p>A stock market analysis tool I'm building for my own public-equity work.</p>
+        <div class="chips"><span>Public markets</span><span>Data</span></div>
+      </article>
+      <article class="item" data-k="built">
+        <div class="top">Built <span class="status">Class build</span></div>
+        <h3>MBA Co-pilot</h3>
+        <p>A retrieval-augmented assistant over my MBA course material. Upload a deck, ask a question, get an answer grounded in the slides - with citations. Two years of classes, one search box.</p>
+        <div class="chips"><span>RAG</span><span>Pinecone</span><span>Vercel</span><span>OpenAI</span></div>
+      </article>
+      <article class="item" data-k="built">
+        <div class="top">Built <span class="status">Internal</span></div>
+        <h3>AgSaks Agent Library</h3>
+        <p>A multi-agent system I built in VS Code with GitHub Copilot during my summer on a Strategy &amp; Tech Deals team in New York, where the day job was IT due diligence and carve-outs.</p>
+        <div class="chips"><span>Multi-agent</span><span>VS Code</span><span>Due diligence</span></div>
+      </article>
+      <article class="item" data-k="invest">
+        <div class="top">Investing <span class="status">Memo</span></div>
+        <h3>Spinny - used cars, India</h3>
+        <p>Full investment memo on India's used-car platform. The business is real; the price is the question. Recommendation: invest only below ~1.2x revenue.</p>
+        <div class="num">IRR scenarios - Bear <b>~0%</b> · Base <b>~17%</b> · Bull <b>~34%</b></div>
+      </article>
+      <article class="item" data-k="invest">
+        <div class="top">Investing <span class="status">Fund pitch</span></div>
+        <h3>Inflection Capital</h3>
+        <p>A $100M growth-stage fund thesis for India's "messy middle" - companies at $5-20M ARR that AI-driven cost reduction is about to make investable.</p>
+        <div class="num">Fund size <b>$100M</b> · Target band <b>$5-20M ARR</b></div>
+      </article>
+      <article class="item" data-k="invest">
+        <div class="top">Investing <span class="status">Research</span></div>
+        <h3>India corporate bonds</h3>
+        <p>Built my own NSE data pipelines to map who actually trades high-yield corporate paper in India - and where the growth is coming from.</p>
+        <div class="num">Non-mandatory entities in 11-12.5% yield paper: <b>8.6x</b> in 36 months vs <b>1.8x</b> for mandatory</div>
+      </article>
+    </div>
+  </section>
+
   <section id="now">
     <h2>Now</h2>
-    <p class="sub">What I'm doing at Columbia, and what I'm building on the side.</p>
-    <div class="cards">
+    <p class="sub">What I'm doing at Columbia.</p>
+    <div class="cards three">
       <div class="card">
         <span class="tag">Leadership</span>
         <h3>President, South Asia Business Association</h3>
         <p>Running the India Business Conference 2027 - "Architects of India", on 27 March 2027. The goal is the largest India conference on the East Coast, with 600+ attendees.</p>
-      </div>
-      <div class="card">
-        <span class="tag">Building</span>
-        <h3><a href="https://phyoli.in" target="_blank" rel="noopener">Phyoli</a></h3>
-        <p>A tool that writes company investment memos - standalone, with a sensitivity table every time. Built because I wanted one.</p>
       </div>
       <div class="card">
         <span class="tag">Fellowship</span>
@@ -239,5 +307,17 @@
   </footer>
 </div>
 
+<script>
+  document.querySelectorAll('.filters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.filters button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var f = b.dataset.f;
+      document.querySelectorAll('.item').forEach(function (it) {
+        it.classList.toggle('hide', f !== 'all' && it.dataset.k !== f);
+      });
+    });
+  });
+</script>
 </body>
 </html>
